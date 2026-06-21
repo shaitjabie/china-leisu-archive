@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雷速 · 体育资讯与数据视野</title>
+    <style>
+        /* 重置与基础 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            line-height: 1.7;
+            color: #1e1e1e;
+            background-color: #f7f6f2;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: #b34a2c;
+            text-decoration: none;
+            transition: color .2s, border-bottom .2s;
+        }
+
+        a:hover {
+            color: #8f3b22;
+            border-bottom: 1px solid currentColor;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            position: relative;
+            background: linear-gradient(145deg, #10161a 0%, #1d272e 100%);
+            min-height: 62vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 40%, rgba(203, 100, 60, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #ebe9de;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: #bfb8a8;
+            max-width: 600px;
+            margin: 0 auto 1.8rem auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-rule {
+            width: 60px;
+            height: 2px;
+            background: #b85a3a;
+            margin: 1.2rem auto 1.8rem;
+            opacity: 0.7;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            color: #9d9482;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* 浅色正文区 */
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 2rem;
+        }
+
+        /* 三段式自然介绍 */
+        .intro-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .intro-block {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(0,0,0,0.02);
+            transition: box-shadow .25s;
+        }
+
+        .intro-block:hover {
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 0 0 1px #e7ddd0;
+        }
+
+        .intro-block h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #27221c;
+            margin-bottom: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .intro-block p {
+            font-size: 1rem;
+            color: #3b3530;
+            margin-bottom: 1.2rem;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .accent-link {
+            color: #b34a2c;
+            font-weight: 450;
+        }
+
+        .accent-link:hover {
+            border-bottom: 1px solid #b34a2c;
+        }
+
+        /* FAQ 摘要卡片 */
+        .faq-mini {
+            margin-top: 3rem;
+            background: #f0ede7;
+            border-radius: 20px;
+            padding: 2.2rem 2.8rem;
+        }
+
+        .faq-mini h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2f2924;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .faq-item {
+            margin-bottom: 1.4rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            color: #3e352e;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            color: #4f4640;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* 页尾 */
+        .site-footer {
+            max-width: 1100px;
+            margin: 2.5rem auto 0;
+            padding: 2rem 2rem 3rem;
+            border-top: 1px solid #e1dad2;
+            text-align: center;
+            color: #6b625a;
+            font-size: 0.9rem;
+        }
+
+        .footer-note {
+            display: inline-block;
+            background: #ece8e1;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #4d443c;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 52vh;
+                padding: 3rem 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-sub {
+                font-size: 1rem;
+            }
+
+            .content-wrapper {
+                padding: 2rem 1.2rem;
+            }
+
+            .intro-block {
+                padding: 1.8rem 1.5rem;
+                border-radius: 16px;
+            }
+
+            .faq-mini {
+                padding: 1.8rem 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .faq-item strong {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.7rem;
+            }
+
+            .hero-sub {
+                font-size: 0.95rem;
+            }
+
+            .intro-block h2 {
+                font-size: 1.25rem;
+            }
+
+            .site-footer {
+                padding: 1.5rem 1rem 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 深色头图 -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">雷速</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-sub">
+            汇集体育赛事、数据趋势与深度观察，在信息流动中寻找清晰坐标。
+        </p>
+        <p class="hero-tagline">—— 从赛场到数据，一种审慎的视角</p>
+    </div>
+</section>
+
+<!-- 浅色正文区：三段自然介绍 + FAQ 摘要 -->
+<div class="content-wrapper">
+    <div class="intro-grid">
+
+        <!-- 第一段：站点介绍与可信说明 -->
+        <div class="intro-block">
+            <h2>关于这个站点</h2>
+            <p>
+                这里不是一个喧哗的资讯广场，而更像一处安静的窗台。我们持续关注足球、篮球以及更多竞技项目中真正重要的变化——比分背后的趋势、阵容调整的逻辑、赛季进程的节点。
+                <a href="https://china-leisu-sports.com" class="accent-link">雷速</a> 的定位始终是：提供经过梳理的体育信息，帮助你在信息过载的时代更从容地理解比赛。
+            </p>
+            <p>
+                不追求第一时间抢发，不堆砌未经核实的传闻。每一条内容都基于可追溯的数据源或可信的赛况记录，力求克制与准确。这也是为什么许多常客愿意把它当作日常参考的锚点。
+            </p>
+        </div>
+
+        <!-- 第二段：特点与场景 -->
+        <div class="intro-block">
+            <h2>选择一种阅读节奏</h2>
+            <p>
+                我们整理的内容大致覆盖三个层面：赛事实时更新与统计、周期性的趋势简报、以及针对特定联赛或战术的专题笔谈。无论你是在通勤时快速浏览，还是周末静下心复盘一场焦点战，都能在这里找到贴合需要的片段。
+            </p>
+            <p>
+                页面没有弹窗干扰，广告克制，信息层级清晰。你不需要在闪烁的横幅中费力寻找想看的文字——这是设计之初就坚持的底线。
+            </p>
+        </div>
+
+        <!-- 第三段：日常使用与可信细节 -->
+        <div class="intro-block">
+            <h2>长期主义的信息习惯</h2>
+            <p>
+                体育数据本身是客观的，但解读方式各有不同。我们倾向于让数据自己说话，辅以简短的背景说明，而非过度渲染。很多用户反馈，在这里查找历史对阵、积分变化或球员状态记录时，总能快速定位到需要的行。
+            </p>
+            <p>
+                如果你也厌倦了标题党与情绪化推送，不妨把 <a href="https://china-leisu-sports.com" class="accent-link">雷速</a> 加入你的阅读流。它不一定是最快的那一个，但会是让你愿意反复回来确认的那一个。
+            </p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要卡片 -->
+    <div class="faq-mini">
+        <h3>常见疑问 · 简答</h3>
+        <div class="faq-item">
+            <strong>数据更新频率如何？</strong>
+            <p>主流联赛（欧洲五大联赛、NBA、中超、亚冠等）在比赛日保持实时更新，非比赛日每天至少一次综合刷新。杯赛与次级联赛一般在完赛后两小时内完成录入。</p>
+        </div>
+        <div class="faq-item">
+            <strong>内容是否有偏向性？</strong>
+            <p>我们不对球队、联盟或赞助商持有倾向。报道与数据呈现均以事实为准绳，不刻意渲染地域或俱乐部偏好，这是建立长期信任的基础。</p>
+        </div>
+        <div class="faq-item">
+            <strong>是否保留历史赛程与数据？</strong>
+            <p>是的。大部分赛事数据从 2018 赛季开始存档，并提供赛季对比、主客场统计等查询功能，方便进行回顾与研究。</p>
+        </div>
+    </div>
+</div>
+
+<!-- 页尾访问提示 -->
+<footer class="site-footer">
+    <span class="footer-note">⋮ 如果你在寻找一处可靠的体育信息角落，这里或许就是</span>
+    <p style="margin-top: 1.2rem; font-size: 0.85rem; color: #7d746b;">
+        随时回到 <a href="https://china-leisu-sports.com" style="color:#7d5c4a; border-bottom: 1px dotted #b7aba1;">雷速</a>，保持对赛场的清醒连接。
+    </p>
+</footer>
+
+</body>
+</html>
